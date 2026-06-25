@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIDAR — магазин электроники</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header__inner">
+    <div class="logo">AIDAR<span class="logo__dot">•</span></div>
+    <nav class="nav">
+      <a href="#catalog" class="nav__link">Каталог</a>
+      <a href="#about" class="nav__link">О магазине</a>
+      <a href="#footer" class="nav__link">Контакты</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" aria-label="Открыть корзину">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="9" cy="20" r="1.4"></circle>
+        <circle cx="17" cy="20" r="1.4"></circle>
+        <path d="M2.5 3h2.4l1.8 11.2a2 2 0 0 0 2 1.7h7.7a2 2 0 0 0 2-1.6L20 7.5H6.1"/>
+      </svg>
+      <span class="cart-btn__count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero__inner">
+      <div class="hero__text">
+        <p class="hero__eyebrow">SPEC&nbsp;SHEET&nbsp;/&nbsp;001</p>
+        <h1 class="hero__title">Техника,<br>которую можно<br>разобрать на спеки.</h1>
+        <p class="hero__desc">Каждая карточка товара — это паспорт устройства: характеристики, артикул, состояние склада. Никакой воды, только то, что нужно перед покупкой.</p>
+        <a href="#catalog" class="btn btn--primary">Смотреть каталог</a>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <div class="spec-card spec-card--hero">
+          <div class="spec-card__top">
+            <span class="spec-card__tag">FEATURED</span>
+            <span class="spec-card__sku">SKU-0147</span>
+          </div>
+          <div class="spec-card__device"></div>
+          <div class="spec-card__row"><span>Модель</span><span>AERO X1</span></div>
+          <div class="spec-card__row"><span>Тип</span><span>Наушники TWS</span></div>
+          <div class="spec-card__row"><span>Цена</span><span>7 990 ₸</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog" id="catalog">
+    <div class="catalog__head">
+      <h2 class="section-title">Каталог</h2>
+      <div class="filters" id="filters">
+        <button class="filter-btn is-active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="audio">Аудио</button>
+        <button class="filter-btn" data-filter="wearable">Носимые</button>
+        <button class="filter-btn" data-filter="input">Периферия</button>
+        <button class="filter-btn" data-filter="mobile">Мобильные</button>
+      </div>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about__inner">
+      <h2 class="section-title">О магазине</h2>
+      <p class="about__text">AIDAR — небольшой магазин гаджетов для тех, кто выбирает технику по характеристикам, а не по рекламе. Мы проверяем каждое устройство перед отправкой и пишем в карточке только то, что важно знать перед покупкой.</p>
+      <div class="about__stats">
+        <div class="stat"><span class="stat__num">0</span><span class="stat__label">заказов выполнено</span></div>
+        <div class="stat"><span class="stat__num">0</span><span class="stat__label">дней на возврат</span></div>
+        <div class="stat"><span class="stat__num">0</span><span class="stat__label">товаров в наличии</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" id="footer">
+  <div class="footer__inner">
+    <div class="logo logo--footer">AIDAR<span class="logo__dot">•</span></div>
+    <p class="footer__text">Бишкек · Доставка по СНГ · support@sezdbekovajdar@gmail.com</p>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-panel" id="cartPanel" aria-label="Корзина">
+  <div class="cart-panel__head">
+    <h3>Корзина</h3>
+    <button class="cart-close" id="cartClose" aria-label="Закрыть корзину">✕</button>
+  </div>
+  <div class="cart-panel__items" id="cartItems"></div>
+  <div class="cart-panel__footer">
+    <div class="cart-panel__total">
+      <span>Итого</span>
+      <span id="cartTotal">0 ₸</span>
+    </div>
+    <button class="btn btn--primary btn--full" id="checkoutBtn">Оформить заказ</button>
+  </div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>
